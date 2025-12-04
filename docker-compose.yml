@@ -1,0 +1,33 @@
+# docker-compose.yml
+
+version: "3.8"
+
+services:
+  scraper_service:
+    # Construye la imagen usando el Dockerfile en el directorio actual (.)
+    build: .
+    # Nombre amigable para el contenedor
+    container_name: scraper_service_container
+    # Carga las variables de entorno desde el archivo .env
+    env_file:
+      - .env
+    # Mapeo de puertos: ${APP_PORT} (del .env) en tu máquina -> puerto 80 en el contenedor
+    ports:
+      - "${APP_PORT}:80"
+    # Volúmenes para desarrollo: sincroniza el código local con el contenedor
+    # Esto permite que los cambios se reflejen al instante sin reconstruir la imagen.
+    volumes:
+      - ./app:/app/app
+      - ./config:/app/config
+    # Sobrescribe el CMD del Dockerfile para habilitar el 'hot-reloading' de uvicorn
+    # ¡Ideal para desarrollo!
+    command:
+      [
+        "uvicorn",
+        "app.main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "80",
+        "--reload",
+      ]

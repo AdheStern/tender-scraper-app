@@ -1,0 +1,13 @@
+# requirements.txt
+
+# --- Core Framework ---
+fastapi
+uvicorn[standard]
+
+# --- Scraping Tools ---
+requests
+beautifulsoup4
+
+# --- Configuration Management ---
+pydantic
+pydantic-settings

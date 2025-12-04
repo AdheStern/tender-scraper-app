@@ -1,0 +1,46 @@
+# .gitignore
+
+# --- Entornos Virtuales y Dependencias ---
+# Nunca subas las carpetas de entornos virtuales.
+# El archivo requirements.txt es la única fuente de verdad.
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak
+venv.bak
+
+# --- Archivos compilados y cache de Python ---
+# Estos archivos se generan automáticamente y no deben ser versionados.
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# --- Archivos de configuración de Editores ---
+# Evita conflictos con las configuraciones personales de otros desarrolladores.
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# --- Docker ---
+# Archivos que pueden contener configuraciones locales de Docker Compose.
+docker-compose.override.yml
+
+# --- Archivos de Sistema Operativo ---
+# Archivos de metadatos de macOS y Windows.
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+# Nunca subas archivos de log.
+*.log
+logs/
+
+# --- Paquetes de Distribución ---
+# Archivos generados al construir paquetes de Python.
+build/
+dist/
+*.egg-info/
