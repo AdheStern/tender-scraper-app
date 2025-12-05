@@ -3,9 +3,10 @@
     "display_name": "Banco Ecofuturo",
     "url": "https://www.bancoecofuturo.com.bo/Biblioteca/Licitaciones",
     "base_url": "https://www.bancoecofuturo.com.bo",
-    "item_selector": "div.col-xs-12.col-md-12",
-    "title_selector": "h2",
-    "link_selector": "a.btn-descargar"
+    "verify_ssl": false,
+    "item_selector": "div.biblioteca-item-no-agrupado",
+    "title_selector": "label.acordion-documento",
+    "link_selector": "a.acordion-documento-link"
   },
   "banco_sol": {
     "display_name": "Banco Sol",

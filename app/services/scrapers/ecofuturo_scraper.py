@@ -26,12 +26,12 @@ class EcofuturoScraper(BaseScraper):
 
             if title_element and link_element:
                 title = title_element.get_text(strip=True)
-                relative_link = link_element.get('href')
+                doc_id = link_element.get('doc-id')
                 
-                if not relative_link:
+                if not doc_id:
                     continue
 
-                absolute_link = urljoin(self.base_url, relative_link)
+                absolute_link = f"https://www.bancoecofuturo.com.bo/DesktopModules/Biblioteca/API/Archivos/GetDocumento?id={doc_id}"
                 
                 licitacion_obj = Licitacion(
                     source=self.display_name,
