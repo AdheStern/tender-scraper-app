@@ -4,6 +4,10 @@
 # Usamos la versión 'slim' para reducir el tamaño final de la imagen.
 FROM python:3.11-slim as base
 
+# Actualiza el gestor de paquetes e instala los certificados raíz.
+# Esto es crucial para que 'requests' pueda verificar conexiones HTTPS.
+RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/lists/*
+
 # Evita que Python escriba archivos .pyc en el disco
 ENV PYTHONDONTWRITEBYTECODE 1
 # Asegura que la salida de Python se muestre inmediatamente en los logs del contenedor
@@ -32,6 +36,7 @@ WORKDIR /app
 
 # Copia las dependencias instaladas desde la etapa 'builder'
 COPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
+COPY --from=builder /usr/local/bin /usr/local/bin
 
 # Copia el código fuente de la aplicación y los archivos de configuración
 COPY ./app ./app

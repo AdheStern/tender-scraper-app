@@ -21,6 +21,7 @@ class BaseScraper(ABC):
         self.display_name = config.get("display_name", site_key)
         self.url = config["url"]
         self.base_url = config.get("base_url", self.url)
+        self.verify_ssl = config.get("verify_ssl", True)
         self.selectors = {
             "item": config["item_selector"],
             "title": config["title_selector"],
@@ -33,7 +34,7 @@ class BaseScraper(ABC):
         Encapsula la lógica de requests y el manejo de errores de conexión.
         """
         try:
-            response = requests.get(self.url, timeout=15)
+            response = requests.get(self.url, timeout=15, verify=self.verify_ssl)
             response.raise_for_status()  # Lanza un error para respuestas 4xx/5xx
             return BeautifulSoup(response.text, 'html.parser')
         except requests.exceptions.RequestException as e:
